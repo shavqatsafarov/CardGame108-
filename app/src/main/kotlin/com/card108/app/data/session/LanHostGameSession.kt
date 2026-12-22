@@ -42,7 +42,7 @@ class LanHostGameSession(
 
     private var server: LanEmbeddedServer? = null
 
-    private val room = LocalAuthorityRoom(
+    private val room: LocalAuthorityRoom = LocalAuthorityRoom(
         roomCode = "LAN",
         hostName = hostName,
         isOffline = false,

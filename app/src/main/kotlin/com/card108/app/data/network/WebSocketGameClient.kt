@@ -91,7 +91,7 @@ class WebSocketGameClient(
                         }
 
                         try {
-                            for (frame in incoming) {
+                            for (frame in this@webSocket.incoming) {
                                 if (frame !is Frame.Text) continue
                                 val raw = frame.readText()
                                 val decoded = runCatching {
