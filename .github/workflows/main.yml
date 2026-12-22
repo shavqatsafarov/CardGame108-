@@ -1,0 +1,55 @@
+name: Build CardGame108 APK & Server JAR
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android Platform 35 and Build-Tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Run shared game engine unit tests
+        run: gradle :shared:test --no-daemon
+
+      - name: Build Android Release APK
+        run: gradle :app:assembleRelease --no-daemon
+
+      - name: Build Online Server Fat JAR
+        run: gradle :server:fatJar --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: card108-apk
+          path: app/build/outputs/apk/release/app-release.apk
+
+      - name: Upload Server JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: card108-server-jar
+          path: server/build/libs/card108-server-all.jar
+
