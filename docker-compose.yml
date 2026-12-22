@@ -1,0 +1,13 @@
+services:
+  card108-server:
+    build: .
+    container_name: card108-server
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - HOST=0.0.0.0
+    # Раскомментируйте для автоматического HTTPS/WSS через Caddy:
+    # networks:
+    #   - card108_net
